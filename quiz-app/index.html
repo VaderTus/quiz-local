@@ -240,6 +240,11 @@ window.onerror = function(m, s, l, c, e){
   return false;
 };
 </script>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1d1d1f">
+  <link rel="apple-touch-icon" href="icon-192.png">
+
 </head>
 <body data-view="home">
 <div class="app">
@@ -1535,8 +1540,7 @@ try { renderAll(); } catch(err){
 
 
 <script>
-/* ================= GitHub 本地进度同步 ================= */
-(function () {
+/* ================= GitHub 本地进度同步 ================= */(function () {
   const Q = window.__localQuiz;
   const D = { repo: 'VaderTus/quiz-progress', file: 'local-state.json' };
   const CK = 'gh_local_cfg_v1';
@@ -1703,6 +1707,15 @@ try { renderAll(); } catch(err){
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
   else bind();
 })();
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
 </script>
 
 </body>
